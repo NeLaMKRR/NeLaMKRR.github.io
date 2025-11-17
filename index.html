@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeLaMKRR - Next-Generation Language Models for Knowledge Representation and Reasoning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .workshops {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .workshop-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: #667eea;
+        }
+
+        .workshop-card.upcoming {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe0b3 100%);
+        }
+
+        .workshop-card.upcoming::after {
+            content: "Coming Soon";
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff9800;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .workshop-card h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .workshop-card.upcoming h2 {
+            color: #ff9800;
+        }
+
+        .workshop-card h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .workshop-card p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .workshop-card .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .workshop-card .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .workshop-card .btn.disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .workshop-card .btn.disabled:hover {
+            transform: none;
+        }
+
+        .about {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .about h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .topics {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 2px solid #e9ecef;
+        }
+
+        .topics h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .topics ul {
+            list-style: none;
+            padding-left: 0;
+            column-count: 2;
+            column-gap: 30px;
+        }
+
+        .topics li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: #555;
+            break-inside: avoid;
+        }
+
+        .topics li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px 40px;
+        }
+
+        .discord-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #7289da;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s ease;
+        }
+
+        .discord-link:hover {
+            color: #5865f2;
+        }
+
+        .discord-icon {
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            header {
+                padding: 40px 20px;
+            }
+
+            .workshops {
+                grid-template-columns: 1fr;
+            }
+
+            .topics ul {
+                column-count: 1;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NeLaMKRR</h1>
+            <p class="subtitle">International Workshop on Next-Generation Language Models for Knowledge Representation and Reasoning</p>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <p>Welcome to the NeLaMKRR workshop series, bringing together researchers and practitioners exploring the intersections of language models, knowledge representation, and reasoning across diverse domains including medicine, law, and science.</p>
+            </div>
+
+            <h2 class="section-title">Workshop Editions</h2>
+
+            <div class="workshops">
+                <div class="workshop-card">
+                    <h2>2024</h2>
+                    <h3>First International Workshop</h3>
+                    <p>Associated with the 21st International Conference on Principles of Knowledge Representation and Reasoning (KR 2024). The inaugural workshop was held on November 4, 2024.</p>
+                    <a href="https://nelamkrr.github.io/2024" class="btn">View 2024 Workshop</a>
+                </div>
+
+                <div class="workshop-card">
+                    <h2>2025</h2>
+                    <h3>Second International Workshop</h3>
+                    <p>Associated with the 22nd International Conference on Principles of Knowledge Representation and Reasoning (KR 2025). Registration is now open!</p>
+                    <a href="https://nelamkrr.github.io/2025" class="btn">View 2025 Workshop</a>
+                </div>
+
+                <div class="workshop-card upcoming">
+                    <h2>2026</h2>
+                    <h3>Third International Workshop</h3>
+                    <p>Details will be announced soon. Stay tuned for updates on the next edition of NeLaMKRR workshop!</p>
+                    <span class="btn disabled">Coming Soon</span>
+                </div>
+            </div>
+
+            <div class="about">
+                <h2>About the Workshop</h2>
+                <p>Reasoning is an essential component of human intelligence as it plays a fundamental role in our ability to think critically, support responsible decisions, and solve challenging problems. Traditionally, AI has addressed reasoning in the context of logic-based representations of knowledge. However, the recent leap forward in natural language processing, with the emergence of language models based on transformers, is hinting at the possibility that these models exhibit reasoning abilities, particularly as they grow in size and are trained on more data.</p>
+                <p>The goal of this workshop is to create a platform for researchers from different disciplines and/or AI perspectives, to explore approaches and techniques with the aim to reconcile reasoning between language models using transformers and using logic-based representations. The specific objectives include analyzing the reasoning abilities of language models measured alongside KR methods, injecting KR-style reasoning abilities into language models (including by neuro-symbolic means), and formalizing the kind of reasoning language models carry out.</p>
+            </div>
+
+            <div class="topics">
+                <h2>Topics of Interest</h2>
+                <ul>
+                    <li>Language models' reasoning abilities and knowledge representation analysis</li>
+                    <li>Argumentation, negotiation, and agent-based reasoning in language models</li>
+                    <li>Infusing KR-style reasoning into language models</li>
+                    <li>Knowledge injection and extraction mechanisms in language models</li>
+                    <li>Qualitative assessment of reasoning accuracy in language models</li>
+                    <li>Techniques for enhancing language model reasoning predictability</li>
+                    <li>Formalizing language models' reasoning types</li>
+                    <li>Reasoning applications in medicine, law, and science domains</li>
+                    <li>Ethics and limitations of reasoning in language models</li>
+                    <li>Language model reasoning categories: Deductive, Inductive, Abductive</li>
+                    <li>Formal vs. informal 'common sense' reasoning comparison</li>
+                    <li>Chain of thought prompting investigation</li>
+                    <li>Prompting and in-context learning examination</li>
+                    <li>Problem decomposition strategies exploration</li>
+                    <li>Rationale engineering studies</li>
+                    <li>Bootstrapping and self-improvement methods evaluation</li>
+                    <li>Language models integration with knowledge graphs</li>
+                    <li>Unstructured data conversion to knowledge graphs</li>
+                    <li>Domain-specific language models development</li>
+                    <li>Research on neurosymbolic knowledge representation models</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024-2025 NeLaMKRR Workshop Series</p>
+            <a href="https://discord.gg/VnUHSG4u3j" class="discord-link" target="_blank">
+                <span class="discord-icon">💬</span> Join our Discord community
+            </a>
+        </footer>
+    </div>
+</body>
+</html>
